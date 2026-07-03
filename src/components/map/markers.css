@@ -1,0 +1,52 @@
+.pp-marker {
+  background: transparent;
+  border: none;
+}
+
+.pp-marker__pin {
+  position: relative;
+  display: block;
+  width: 30px;
+  height: 30px;
+  transform-origin: center bottom;
+  transition: transform 0.12s ease;
+}
+
+.pp-marker__pin::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--pin-color, #2563eb);
+  border: 2px solid #fff;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 3px 6px rgba(15, 23, 42, 0.35);
+}
+
+.pp-marker__dot {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.pp-cluster {
+  background: transparent;
+  border: none;
+}
+
+.pp-cluster__inner {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, #2563eb 88%, #fff);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.8125rem;
+  border: 3px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+}

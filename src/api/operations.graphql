@@ -1,0 +1,79 @@
+fragment PickupPointMarkerFields on PickupPoint {
+  id
+  type
+  location {
+    latitude
+    longitude
+  }
+}
+
+fragment PickupPointDetailFields on PickupPoint {
+  id
+  pid
+  name
+  type
+  isOpen
+  isOpenTwentyFourSeven
+  phone
+  hasWheelchairAccess
+  location {
+    latitude
+    longitude
+  }
+  address {
+    country
+    city
+    postalCode
+    addressLine1
+    addressLine2
+  }
+  provider {
+    provider
+    name
+    icon
+  }
+  openingHours {
+    day
+    start {
+      hour
+      minute
+    }
+    end {
+      hour
+      minute
+    }
+  }
+}
+
+query PickupPointsInViewport(
+  $sessionId: ID!
+  $sw: LocationInput!
+  $ne: LocationInput!
+  $first: Int!
+) {
+  session(id: $sessionId) {
+    pickupPoint {
+      pickupPoints(filters: { boundingBox: { southWest: $sw, northEast: $ne } }) {
+        points(first: $first) {
+          paginatorInfo {
+            total
+            count
+          }
+          data {
+            ...PickupPointMarkerFields
+          }
+        }
+      }
+    }
+  }
+}
+
+query PickupPointDetail($sessionId: ID!, $id: ID!) {
+  session(id: $sessionId) {
+    pickupPoint {
+      pickupPoint(id: $id) {
+        ...PickupPointDetailFields
+      }
+    }
+  }
+}

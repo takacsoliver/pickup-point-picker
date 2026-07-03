@@ -1,0 +1,1863 @@
+type Query {
+  ping: String!
+  addresses(sessionId: ID!): [CustomerAddress!]!
+  session(id: ID!): Session
+  what3words(words: String!): What3WordSquare
+}
+
+type Mutation {
+  ping: String!
+  createAddress(input: CreateAddressInput!): CustomerAddress!
+  updateAddress(input: UpdateAddressInput!): CustomerAddress!
+  deleteAddress(input: DeleteAddressInput!): Void
+  register(merchant: RegisterMerchantInput!, user: RegisterUserInput!, token: String): Registration!
+  createSession(merchantId: ID!, input: CreateSessionInput!): Session!
+  createAndSetAddress(input: CreateAndSetAddressInput!): SessionAddress!
+  updateAndSetAddress(input: UpdateAndSetAddressInput!): SessionAddress!
+  deleteAndUnsetAddress(input: DeleteAddressInput!): Session!
+  setAddress(input: SetAddressInput!): Session!
+  setGuestAddress(input: SetGuestAddressInput!): Session!
+  setHomeDeliveryProvider(input: SetHomeDeliveryProviderInput!): Session!
+  setPickupPoint(input: SetPickupPointInput!): Session!
+}
+
+input DimensionInput {
+  width: Float!
+  length: Float!
+  height: Float!
+}
+
+type Dimension {
+  width: Float!
+  length: Float!
+  height: Float!
+}
+
+input AddressInput {
+  country: CountryEnum!
+  state: String
+  city: String!
+  postalCode: String!
+  addressLine1: String!
+  addressLine2: String
+  note: String
+}
+
+type Address {
+  country: CountryEnum!
+  state: String
+  city: String!
+  postalCode: String!
+  addressLine1: String!
+  addressLine2: String
+  note: String
+}
+
+input PartialAddressInput {
+  country: CountryEnum
+  state: String
+  city: String
+  postalCode: String
+  addressLine1: String
+  addressLine2: String
+  note: String
+}
+
+type PartialAddress {
+  country: CountryEnum
+  state: String
+  city: String
+  postalCode: String
+  addressLine1: String
+  addressLine2: String
+  note: String
+}
+
+type Location {
+  latitude: Float!
+  longitude: Float!
+}
+
+input LocationInput {
+  latitude: Float!
+  longitude: Float!
+}
+
+type Money {
+  amount: Float!
+  currency: CurrencyEnum!
+}
+
+input MoneyInput {
+  amount: Float!
+  currency: CurrencyEnum!
+}
+
+type MoneyRange {
+  amount: FloatRange!
+  currency: CurrencyEnum!
+}
+
+union MoneyOrMoneyRange = Money | MoneyRange
+
+type FloatRange {
+  start: Float!
+  end: Float!
+}
+
+scalar IP
+
+"_no description_\n\n## Values\n\n### custom(id)\n\nThe custom providers can be used as string.\n\n\n### DHL\n\nThe DHL can be used as enumeration or string.\n\n\n### EXPRESS_ONE\n\nThe EXPRESS_ONE can be used as enumeration or string.\n\n\n### IN_POST\n\nThe IN_POST can be used as enumeration or string.\n\n\n### POST_N_L\n\nThe POST_N_L can be used as enumeration or string.\n\n\n### WOLT\n\nThe WOLT can be used as enumeration or string.\n\n\n### BIZ\n\nThe BIZ can be used as enumeration or string.\n\n\n### CUSTOM\n\nThe CUSTOM can be used as enumeration or string.\n\n\n### CZ_POST\n\nThe CZ_POST can be used as enumeration or string.\n\n\n### DPD\n\nThe DPD can be used as enumeration or string.\n\n\n### ECONT\n\nThe ECONT can be used as enumeration or string.\n\n\n### FED_EX\n\nThe FED_EX can be used as enumeration or string.\n\n\n### FOX_POST\n\nThe FOX_POST can be used as enumeration or string.\n\n\n### GLS\n\nThe GLS can be used as enumeration or string.\n\n\n### GENIKI\n\nThe GENIKI can be used as enumeration or string.\n\n\n### HERMES\n\nThe HERMES can be used as enumeration or string.\n\n\n### HR_POST\n\nThe HR_POST can be used as enumeration or string.\n\n\n### MPL\n\nThe MPL can be used as enumeration or string.\n\n\n### ONE\n\nThe ONE can be used as enumeration or string.\n\n\n### PPL\n\nThe PPL can be used as enumeration or string.\n\n\n### PACKETA\n\nThe PACKETA can be used as enumeration or string.\n\n\n### SAME_DAY\n\nThe SAME_DAY can be used as enumeration or string.\n\n\n### SK_POST\n\nThe SK_POST can be used as enumeration or string.\n\n\n### SPEEDEX\n\nThe SPEEDEX can be used as enumeration or string.\n\n\n### SPRING\n\nThe SPRING can be used as enumeration or string.\n\n\n### SPRINTER\n\nThe SPRINTER can be used as enumeration or string.\n\n\n### TNT\n\nThe TNT can be used as enumeration or string.\n\n\n### TRANS_SPED\n\nThe TRANS_SPED can be used as enumeration or string.\n\n\n### UPS\n\nThe UPS can be used as enumeration or string.\n\n"
+scalar ProviderEnum
+
+type Time {
+  hour: Int!
+  minute: Int!
+}
+
+input TimeInput {
+  hour: Int!
+  minute: Int!
+}
+
+type OpeningHour {
+  day: DayEnum!
+  start: Time!
+  end: Time!
+}
+
+input OpeningHourInput {
+  day: DayEnum!
+  start: TimeInput!
+  end: TimeInput!
+}
+
+type KeyValue {
+  key: String!
+  value: String!
+}
+
+input KeyValueInput {
+  key: String!
+  value: String
+}
+
+enum OrderDirectionEnum {
+  ASC
+  DESC
+}
+
+input IntRangeFilter {
+  start: Int
+  end: Int
+}
+
+input FloatRangeFilter {
+  start: Float
+  end: Float
+}
+
+input DateRangeFilter {
+  start: Date
+  end: Date
+}
+
+input DateTimeRangeFilter {
+  start: DateTimeTz
+  end: DateTimeTz
+}
+
+"""A date string with format `Y-m-d`."""
+scalar Date
+
+"""A datetime string with format `Y-m-d\TH:i:sP`."""
+scalar DateTimeTz
+
+"""A return type for void mutations."""
+scalar Void
+
+"""
+An argument to upload files using multipart request.
+See https://github.com/jaydenseric/graphql-multipart-request-spec for more information.
+"""
+scalar Upload
+
+type DateTimeRange {
+  start: DateTimeTz
+  end: DateTimeTz
+}
+
+input CreateAddressInput {
+  sessionId: ID!
+  address: CustomerAddressInput!
+}
+
+input UpdateAddressInput {
+  sessionId: ID!
+  addressId: ID!
+  address: CustomerAddressInput!
+}
+
+input DeleteAddressInput {
+  sessionId: ID!
+  addressId: ID!
+}
+
+type CustomerAddress {
+  id: ID
+  referenceId: String
+  label: String
+  recipient: CustomerRecipient
+  address: Address!
+  location: Location
+}
+
+input CustomerAddressInput {
+  referenceId: String
+  label: String
+  recipient: CustomerRecipientInput
+  address: AddressInput!
+  location: LocationInput
+}
+
+input RegisterMerchantInput {
+  name: String!
+  email: String
+  phone: String
+}
+
+input RegisterUserInput {
+  name: String!
+  email: String!
+}
+
+type Registration {
+  merchant: Merchant!
+  user: User!
+  token: Token!
+}
+
+interface CalloutInterface {
+  content: String!
+  variant: CalloutEnum!
+}
+
+type Callout implements CalloutInterface {
+  content: String!
+  variant: CalloutEnum!
+}
+
+type PickupPointCallout implements CalloutInterface {
+  provider: ProviderEnum
+  operator: OperatorEnum
+  type: PickupPointTypeEnum
+  pickupPointId: String
+  content: String!
+  variant: CalloutEnum!
+}
+
+type Customer {
+  addresses: [CustomerAddress!]
+}
+
+type CustomerRecipient {
+  firstName: String
+  lastName: String
+  name: String
+  language: LanguageEnum
+  email: String
+  phone: String
+}
+
+input CustomerRecipientInput {
+  firstName: String
+  lastName: String
+  language: LanguageEnum
+  email: String
+  phone: String
+}
+
+input LocalizedStringInput {
+  language: LanguageEnum!
+  value: String!
+}
+
+type Merchant {
+  id: ID!
+  name: String!
+  icon: String
+}
+
+type Operator {
+  operator: OperatorEnum!
+  name: String!
+  icon: String
+}
+
+type PickupPoint {
+  isCustom: Boolean!
+  icon: String
+  provider: Provider
+  operator: Operator
+  type: PickupPointTypeEnum
+  id: ID!
+  pid: Int!
+  name: String!
+  address: Address!
+  location: Location!
+  phone: String
+  openingHours(timezone: TimezoneEnum): [OpeningHour!]!
+  isOpen(timestamp: DateTimeTz): Boolean!
+  isOpenTwentyFourSeven: Boolean!
+  distance(location: LocationInput!): Int!
+  requiredAddressFields: [AddressFieldEnum!]
+  price: Money
+  cashOnDelivery: [PaymentMethodEnum!]
+  hasWheelchairAccess: Boolean
+  load: Float
+  images: [String!]
+  extra: [KeyValue!]
+  referenceId: ID!
+  isAvailable: Boolean!
+  tags: [PickupPointTag!]
+  callouts(levels: [CalloutLevelEnum!]): [Callout!]
+}
+
+type PickupPointTag {
+  id: ID!
+  name: String!
+}
+
+input PickupPointFilterInput {
+  isCustom: Boolean
+  providers: [PickupPointProviderFilterInput!]
+  operators: [PickupPointOperatorFilterInput!]
+  boundingBox: PickupPointBoundingBoxFilterInput
+  distance: PickupPointDistanceFilterInput
+  search: String
+  country: CountryEnum
+  postalCode: String
+  cashOnDelivery: [PaymentMethodEnum!]
+  hasWheelchairAccess: Boolean
+  type: [PickupPointTypeEnum!]
+  isOpenTwentyFourSeven: Boolean
+  tags: [[ID!]!]
+}
+
+input PickupPointProviderFilterInput {
+  provider: ProviderEnum!
+  type: [PickupPointTypeEnum!]
+}
+
+input PickupPointOperatorFilterInput {
+  operator: OperatorEnum!
+  type: [PickupPointTypeEnum!]
+}
+
+input PickupPointDistanceFilterInput {
+  location: LocationInput!
+  distance: Int!
+}
+
+input PickupPointBoundingBoxFilterInput {
+  southWest: LocationInput!
+  northEast: LocationInput!
+}
+
+enum PickupPointSortEnum {
+  DISTANCE
+  PRICE
+}
+
+input PickupPointSortInput {
+  field: PickupPointSortEnum!
+  direction: OrderDirectionEnum
+  location: LocationInput
+}
+
+input PickupPointTagInput {
+  name: String!
+  localizations: [LocalizedStringInput!]
+}
+
+type Provider {
+  provider: ProviderEnum!
+  name: String!
+  icon: String
+  information: String
+}
+
+input CreateAndSetAddressInput {
+  address: CreateAddressInput!
+  provider: ProviderEnum
+}
+
+input UpdateAndSetAddressInput {
+  address: UpdateAddressInput!
+  provider: ProviderEnum
+}
+
+type SessionAddress {
+  session: Session!
+  address: CustomerAddress!
+}
+
+input CreateSessionInput {
+  id: ID
+  mode: ShipmentModeEnum
+  currency: CurrencyEnum
+  language: LanguageEnum
+  customer: SessionCustomerInput
+  sender: SessionSenderInput
+  origin: SessionOriginInput
+  parcels: [SessionParcelInput!]
+  price: [SessionPriceInput!]
+  zones: [SessionZoneInput!]
+  callouts: [SessionCalloutInput!]
+  pickupPoint: SessionPickupPointInput
+  homeDelivery: SessionHomeDeliveryInput
+}
+
+input SessionZoneInput {
+  countries: [CountryEnum!]!
+  providers: [ProviderEnum!]!
+}
+
+input SessionOriginInput {
+  pickupPointId: ID
+  address: AddressInput
+  location: LocationInput
+}
+
+input SessionSenderInput {
+  name: String!
+  email: String
+  phone: String
+  bankAccountNumber: String
+}
+
+input SessionCustomerInput {
+  referenceId: String
+  addresses: [SessionCustomerAddressInput!]
+}
+
+input SessionCustomerAddressInput {
+  referenceId: String
+  label: String
+  recipient: CustomerRecipientInput
+  address: AddressInput!
+  location: LocationInput
+}
+
+input SessionParcelInput {
+  weight: Float!
+  dimensions: DimensionInput!
+  cashOnDelivery: MoneyInput
+  value: MoneyInput
+  insurance: MoneyInput
+}
+
+input SessionPriceInput {
+  provider: ProviderEnum
+  price: MoneyInput!
+}
+
+input SessionCalloutInput {
+  provider: ProviderEnum
+  operator: OperatorEnum
+  type: PickupPointTypeEnum
+  pickupPointId: String
+  content: String!
+  variant: CalloutEnum! = INFO
+}
+
+input SessionPickupPointInput {
+  enabled: Boolean!
+  recipient: CustomerRecipientInput
+  providers: [SessionPickupPointProviderInput!]
+  price: [SessionPickupPointPriceInput!]
+  disallow: [SessionPickupPointDisallowInput!]
+  tags: [SessionPickupPointTagInput!]
+  custom: SessionPickupPointCustomInput
+  zones: [SessionPickupPointZoneInput!]
+  callouts: [SessionCalloutInput!]
+}
+
+input SessionPickupPointZoneInput {
+  countries: [CountryEnum!]!
+  providers: [ProviderEnum!]!
+}
+
+input SessionPickupPointCustomInput {
+  enabled: Boolean!
+  allowlist: [SessionPickupPointCustomAllowInput!]
+}
+
+input SessionPickupPointCustomAllowInput {
+  id: ID
+  referenceId: ID
+}
+
+input SessionPickupPointProviderInput {
+  provider: ProviderEnum!
+  pickupPointTypes: [PickupPointTypeEnum!]
+}
+
+input SessionPickupPointPriceInput {
+  provider: ProviderEnum
+  pickupPointType: PickupPointTypeEnum
+  price: MoneyInput!
+}
+
+input SessionPickupPointDisallowInput {
+  provider: ProviderEnum
+  operator: OperatorEnum
+  type: PickupPointTypeEnum
+  id: ID
+  referenceId: ID
+  hide: Boolean
+}
+
+input SessionPickupPointTagInput {
+  id: ID
+  referenceId: ID
+  tags: [PickupPointTagInput!]
+  hide: Boolean
+}
+
+input SessionHomeDeliveryInput {
+  enabled: Boolean!
+  recipient: CustomerRecipientInput
+  location: Boolean
+  providers: [ProviderEnum!]
+  dropOffAt: DateTimeTz
+  price: [SessionPriceInput!]
+  zones: [SessionHomeDeliveryZoneInput!]
+  callouts: [SessionCalloutInput!]
+}
+
+input SessionHomeDeliveryZoneInput {
+  countries: [CountryEnum!]!
+  providers: [ProviderEnum!]!
+}
+
+type Session {
+  id: ID!
+  currency: CurrencyEnum
+  language: LanguageEnum
+  isGuest: Boolean!
+  homeDelivery: SessionHomeDelivery!
+  pickupPoint: SessionPickupPoint!
+  analytics: SessionAnalytics!
+  themes: [Theme!]!
+  sdk: String!
+}
+
+type SessionHomeDelivery {
+  enabled: Boolean!
+  customer: Customer
+  providers(filter: SessionHomeDeliveryProviderFilterInput): [SessionHomeDeliveryProvider!]
+  location: Boolean
+  recipient: CustomerRecipient
+  alwaysConfirmRecipient: Boolean
+  selected: SessionHomeDeliveryAddress
+  title: String
+  information: String
+}
+
+input SessionHomeDeliveryProviderFilterInput {
+  country: CountryEnum!
+  postalCode: String!
+  provider: ProviderEnum
+}
+
+type SessionHomeDeliveryProvider {
+  provider: Provider!
+  price: MoneyOrMoneyRange
+  requiredAddressFields: [AddressFieldEnum!]
+  callouts(levels: [CalloutLevelEnum!]): [Callout!]
+}
+
+type SessionHomeDeliveryAddress {
+  address: CustomerAddress!
+  providers: [SessionHomeDeliveryAddressProvider!]
+  selected: SessionHomeDeliveryAddressProvider
+}
+
+type SessionHomeDeliveryAddressProvider {
+  provider: Provider!
+  selected: Boolean!
+  price: Money
+  requiredAddressFields: [AddressFieldEnum!]
+}
+
+input SetAddressInput {
+  sessionId: ID!
+  addressId: ID!
+  provider: ProviderEnum
+}
+
+input SetGuestAddressInput {
+  sessionId: ID!
+  address: CustomerAddressInput!
+  provider: ProviderEnum
+}
+
+input SetHomeDeliveryProviderInput {
+  sessionId: ID!
+  provider: ProviderEnum!
+}
+
+type SessionPickupPoint {
+  enabled: Boolean!
+  customer: Customer
+  merchant: Merchant!
+  custom: SessionPickupPointCustom!
+  providers: [SessionPickupPointProvider!]
+  operators: [SessionPickupPointOperator!]
+  pickupPoints(filters: PickupPointFilterInput, sortBy: PickupPointSortInput): SessionPickupPointList!
+  pickupPoint(id: ID!): PickupPoint
+  pickupPointByPid(id: Int!): PickupPoint
+  recipient: CustomerRecipient
+  alwaysConfirmRecipient: Boolean
+  selected: PickupPoint
+  title: String
+  information: String
+  tags: [[PickupPointTag!]!]
+}
+
+type SessionPickupPointCustom {
+  enabled: Boolean!
+  title: String
+  information: String
+  price: MoneyRange
+}
+
+type SessionPickupPointProvider {
+  provider: Provider!
+  pickupPointTypes: [PickupPointTypeEnum!]
+  price: MoneyRange
+  callouts(levels: [CalloutLevelEnum!]): [PickupPointCallout!]
+}
+
+type SessionPickupPointOperator {
+  operator: Operator!
+  pickupPointTypes: [PickupPointTypeEnum!]
+  price: MoneyRange
+  callouts(levels: [CalloutLevelEnum!]): [PickupPointCallout!]
+}
+
+input SetPickupPointInput {
+  sessionId: ID!
+  pickupPointId: ID!
+  recipient: CustomerRecipientInput
+}
+
+type SessionPickupPointList {
+  recommended: [PickupPoint!]
+  map: SessionPickupPointListMap!
+  points(
+    """Limits number of fetched items."""
+    first: Int!
+
+    """The offset from which items are returned."""
+    page: Int
+  ): PickupPointPaginator!
+}
+
+type SessionPickupPointListMap {
+  custom: [SessionPickupPointListMapCustom!]!
+  common: [Int!]!
+  disallowed: [Int!]!
+}
+
+type SessionPickupPointListMapCustom {
+  pid: Int!
+  lat: Float!
+  lng: Float!
+  icn: String
+}
+
+type SessionAnalytics {
+  userId: ID
+  anonymousId: ID
+  merchantId: ID!
+}
+
+type Theme {
+  handle: ID!
+  url: String!
+  isDefault: Boolean!
+}
+
+type Token {
+  id: ID!
+  name: String!
+}
+
+type User {
+  id: ID!
+  name: String!
+  email: String!
+}
+
+type What3WordSquare {
+  address: Address!
+  location: Location!
+}
+
+"""Information about pagination using a fully featured paginator."""
+type PaginatorInfo {
+  """Number of items in the current page."""
+  count: Int!
+
+  """Index of the current page."""
+  currentPage: Int!
+
+  """Index of the first item in the current page."""
+  firstItem: Int
+
+  """Are there more pages after this one?"""
+  hasMorePages: Boolean!
+
+  """Index of the last item in the current page."""
+  lastItem: Int
+
+  """Index of the last available page."""
+  lastPage: Int!
+
+  """Number of items per page."""
+  perPage: Int!
+
+  """Number of total available items."""
+  total: Int!
+}
+
+"""A paginated list of PickupPoint items."""
+type PickupPointPaginator {
+  """Pagination information about the list of items."""
+  paginatorInfo: PaginatorInfo!
+
+  """A list of PickupPoint items."""
+  data: [PickupPoint!]!
+}
+
+"""Directions for ordering a list of records."""
+enum SortOrder {
+  """Sort records in ascending order."""
+  ASC
+
+  """Sort records in descending order."""
+  DESC
+}
+
+"""
+Aggregate functions when ordering by a relation without specifying a column.
+"""
+enum OrderByRelationAggregateFunction {
+  """Amount of items."""
+  COUNT
+}
+
+"""
+Aggregate functions when ordering by a relation that may specify a column.
+"""
+enum OrderByRelationWithColumnAggregateFunction {
+  """Average."""
+  AVG
+
+  """Minimum."""
+  MIN
+
+  """Maximum."""
+  MAX
+
+  """Sum."""
+  SUM
+
+  """Amount of items."""
+  COUNT
+}
+
+"""Allows ordering a list of records."""
+input OrderByClause {
+  """The column that is used for ordering."""
+  column: String!
+
+  """The direction that is used for ordering."""
+  order: SortOrder!
+}
+
+"""
+Specify if you want to include or exclude trashed results from a query.
+"""
+enum Trashed {
+  """Only return trashed results."""
+  ONLY
+
+  """Return both trashed and non-trashed results."""
+  WITH
+
+  """Only return non-trashed results."""
+  WITHOUT
+}
+
+enum OperatorEnum {
+  ALLWYN
+  ALZA_BOX
+  AVANTI
+  AVEC
+  AVIA
+  BILLA
+  BIZ
+  BP
+  BUDNI
+  CESKA_POSTA
+  COOP
+  CORNER
+  CUSTOM
+  CZ_POST
+  DHL
+  DISKA
+  DPD
+  ECONT
+  EURONICS
+  EXPRESS_ONE
+  FED_EX
+  FOX_POST
+  GENIKI
+  GLS
+  HERMES
+  HR_POST
+  INTERSPORT
+  IN_POST
+  KAUFLAND
+  KKIOSK
+  LIDL
+  MEDIA_MARKT
+  MOL
+  MPL
+  MYFLEXBOX
+  NKD
+  OMV
+  ONE
+  OTHER
+  OX_POINT
+  PACKETA
+  PAGRO
+  PATRONBOLT
+  PLAYERSROOM
+  PLAYMAX
+  POST_NORD
+  POST_N_L
+  PPL
+  RAIFFEISEN
+  REAL
+  RELAY_INMEDIO
+  ROBOT_GURU
+  SAME_DAY
+  SATURN
+  SEUR
+  SHELL
+  SK_POST
+  SPAR
+  SPEEDEX
+  SPORTFACTORY
+  SPRING
+  SPRINTER
+  TAMBURI
+  TNT
+  TRANS_SPED
+  TWO_TWO_ZERO_VOLT
+  UPS
+  WOLT
+}
+
+enum PickupPointTypeEnum {
+  LOCKER
+  POST_OFFICE
+  SHOP
+}
+
+enum PaymentMethodEnum {
+  CARD
+  CASH
+}
+
+enum CountryEnum {
+  AD
+  AE
+  AF
+  AG
+  AI
+  AL
+  AM
+  AO
+  AQ
+  AR
+  AS
+  AT
+  AU
+  AW
+  AX
+  AZ
+  BA
+  BB
+  BD
+  BE
+  BF
+  BG
+  BH
+  BI
+  BJ
+  BL
+  BM
+  BN
+  BO
+  BQ
+  BR
+  BS
+  BT
+  BV
+  BW
+  BY
+  BZ
+  CA
+  CC
+  CD
+  CF
+  CG
+  CH
+  CI
+  CK
+  CL
+  CM
+  CN
+  CO
+  CR
+  CU
+  CV
+  CW
+  CX
+  CY
+  CZ
+  DE
+  DJ
+  DK
+  DM
+  DO
+  DZ
+  EC
+  EE
+  EG
+  EH
+  ER
+  ES
+  ET
+  FI
+  FJ
+  FK
+  FM
+  FO
+  FR
+  GA
+  GB
+  GD
+  GE
+  GF
+  GG
+  GH
+  GI
+  GL
+  GM
+  GN
+  GP
+  GQ
+  GR
+  GS
+  GT
+  GU
+  GW
+  GY
+  HK
+  HM
+  HN
+  HR
+  HT
+  HU
+  ID
+  IE
+  IL
+  IM
+  IN
+  IO
+  IQ
+  IR
+  IS
+  IT
+  JE
+  JM
+  JO
+  JP
+  KE
+  KG
+  KH
+  KI
+  KM
+  KN
+  KP
+  KR
+  KW
+  KY
+  KZ
+  LA
+  LB
+  LC
+  LI
+  LK
+  LR
+  LS
+  LT
+  LU
+  LV
+  LY
+  MA
+  MC
+  MD
+  ME
+  MF
+  MG
+  MH
+  MK
+  ML
+  MM
+  MN
+  MO
+  MP
+  MQ
+  MR
+  MS
+  MT
+  MU
+  MV
+  MW
+  MX
+  MY
+  MZ
+  NA
+  NC
+  NE
+  NF
+  NG
+  NI
+  NL
+  NO
+  NP
+  NR
+  NU
+  NZ
+  OM
+  PA
+  PE
+  PF
+  PG
+  PH
+  PK
+  PL
+  PM
+  PN
+  PR
+  PS
+  PT
+  PW
+  PY
+  QA
+  RE
+  RO
+  RS
+  RU
+  RW
+  SA
+  SB
+  SC
+  SD
+  SE
+  SG
+  SH
+  SI
+  SJ
+  SK
+  SL
+  SM
+  SN
+  SO
+  SR
+  SS
+  ST
+  SV
+  SX
+  SY
+  SZ
+  TC
+  TD
+  TF
+  TG
+  TH
+  TJ
+  TK
+  TL
+  TM
+  TN
+  TO
+  TR
+  TT
+  TV
+  TW
+  TZ
+  UA
+  UG
+  UM
+  US
+  UY
+  UZ
+  VA
+  VC
+  VE
+  VG
+  VI
+  VN
+  VU
+  WF
+  WS
+  YE
+  YT
+  ZA
+  ZM
+  ZW
+}
+
+enum LanguageEnum {
+  AA
+  AB
+  AE
+  AF
+  AK
+  AM
+  AN
+  AR
+  AS
+  AV
+  AY
+  AZ
+  BA
+  BE
+  BG
+  BH
+  BI
+  BM
+  BN
+  BO
+  BR
+  BS
+  CA
+  CE
+  CH
+  CO
+  CR
+  CS
+  CU
+  CV
+  CY
+  DA
+  DE
+  DV
+  DZ
+  EE
+  EL
+  EN
+  EO
+  ES
+  ET
+  EU
+  FA
+  FF
+  FI
+  FJ
+  FO
+  FR
+  FY
+  GA
+  GD
+  GL
+  GN
+  GU
+  GV
+  HA
+  HE
+  HI
+  HO
+  HR
+  HT
+  HU
+  HY
+  HZ
+  IA
+  ID
+  IE
+  IG
+  II
+  IK
+  IO
+  IS
+  IT
+  IU
+  JA
+  JV
+  KA
+  KG
+  KI
+  KJ
+  KK
+  KL
+  KM
+  KN
+  KO
+  KR
+  KS
+  KU
+  KV
+  KW
+  KY
+  LA
+  LB
+  LG
+  LI
+  LN
+  LO
+  LT
+  LU
+  LV
+  MG
+  MH
+  MI
+  MK
+  ML
+  MN
+  MR
+  MS
+  MT
+  MY
+  NA
+  NB
+  ND
+  NE
+  NG
+  NL
+  NN
+  NO
+  NR
+  NV
+  NY
+  OC
+  OJ
+  OM
+  OR
+  OS
+  PA
+  PI
+  PL
+  PS
+  PT
+  QU
+  RM
+  RN
+  RO
+  RU
+  RW
+  SA
+  SC
+  SD
+  SE
+  SG
+  SI
+  SK
+  SL
+  SM
+  SN
+  SO
+  SQ
+  SR
+  SS
+  ST
+  SU
+  SV
+  SW
+  TA
+  TE
+  TG
+  TH
+  TI
+  TK
+  TL
+  TN
+  TO
+  TR
+  TS
+  TT
+  TW
+  TY
+  UG
+  UK
+  UR
+  UZ
+  VE
+  VI
+  VO
+  WA
+  WO
+  XH
+  YI
+  YO
+  ZA
+  ZH
+  ZU
+}
+
+enum TimezoneEnum {
+  AFRICA_ABIDJAN
+  AFRICA_ALGIERS
+  AFRICA_BISSAU
+  AFRICA_CAIRO
+  AFRICA_CASABLANCA
+  AFRICA_CEUTA
+  AFRICA_EL_AAIUN
+  AFRICA_JOHANNESBURG
+  AFRICA_JUBA
+  AFRICA_KHARTOUM
+  AFRICA_LAGOS
+  AFRICA_MAPUTO
+  AFRICA_MONROVIA
+  AFRICA_NAIROBI
+  AFRICA_NDJAMENA
+  AFRICA_SAO_TOME
+  AFRICA_TRIPOLI
+  AFRICA_TUNIS
+  AFRICA_WINDHOEK
+  AMERICA_ADAK
+  AMERICA_ANCHORAGE
+  AMERICA_ARAGUAINA
+  AMERICA_ARGENTINA_BUENOS_AIRES
+  AMERICA_ARGENTINA_CATAMARCA
+  AMERICA_ARGENTINA_CORDOBA
+  AMERICA_ARGENTINA_JUJUY
+  AMERICA_ARGENTINA_LA_RIOJA
+  AMERICA_ARGENTINA_MENDOZA
+  AMERICA_ARGENTINA_RIO_GALLEGOS
+  AMERICA_ARGENTINA_SALTA
+  AMERICA_ARGENTINA_SAN_JUAN
+  AMERICA_ARGENTINA_SAN_LUIS
+  AMERICA_ARGENTINA_TUCUMAN
+  AMERICA_ARGENTINA_USHUAIA
+  AMERICA_ASUNCION
+  AMERICA_BAHIA
+  AMERICA_BAHIA_BANDERAS
+  AMERICA_BARBADOS
+  AMERICA_BELEM
+  AMERICA_BELIZE
+  AMERICA_BOA_VISTA
+  AMERICA_BOGOTA
+  AMERICA_BOISE
+  AMERICA_CAMBRIDGE_BAY
+  AMERICA_CAMPO_GRANDE
+  AMERICA_CANCUN
+  AMERICA_CARACAS
+  AMERICA_CAYENNE
+  AMERICA_CHICAGO
+  AMERICA_CHIHUAHUA
+  AMERICA_CIUDAD_JUAREZ
+  AMERICA_COSTA_RICA
+  AMERICA_CUIABA
+  AMERICA_DANMARKSHAVN
+  AMERICA_DAWSON
+  AMERICA_DAWSON_CREEK
+  AMERICA_DENVER
+  AMERICA_DETROIT
+  AMERICA_EDMONTON
+  AMERICA_EIRUNEPE
+  AMERICA_EL_SALVADOR
+  AMERICA_FORTALEZA
+  AMERICA_FORT_NELSON
+  AMERICA_GLACE_BAY
+  AMERICA_GOOSE_BAY
+  AMERICA_GRAND_TURK
+  AMERICA_GUATEMALA
+  AMERICA_GUAYAQUIL
+  AMERICA_GUYANA
+  AMERICA_HALIFAX
+  AMERICA_HAVANA
+  AMERICA_HERMOSILLO
+  AMERICA_INDIANA_INDIANAPOLIS
+  AMERICA_INDIANA_KNOX
+  AMERICA_INDIANA_MARENGO
+  AMERICA_INDIANA_PETERSBURG
+  AMERICA_INDIANA_TELL_CITY
+  AMERICA_INDIANA_VEVAY
+  AMERICA_INDIANA_VINCENNES
+  AMERICA_INDIANA_WINAMAC
+  AMERICA_INUVIK
+  AMERICA_IQALUIT
+  AMERICA_JAMAICA
+  AMERICA_JUNEAU
+  AMERICA_KENTUCKY_LOUISVILLE
+  AMERICA_KENTUCKY_MONTICELLO
+  AMERICA_LA_PAZ
+  AMERICA_LIMA
+  AMERICA_LOS_ANGELES
+  AMERICA_MACEIO
+  AMERICA_MANAGUA
+  AMERICA_MANAUS
+  AMERICA_MARTINIQUE
+  AMERICA_MATAMOROS
+  AMERICA_MAZATLAN
+  AMERICA_MENOMINEE
+  AMERICA_MERIDA
+  AMERICA_METLAKATLA
+  AMERICA_MEXICO_CITY
+  AMERICA_MIQUELON
+  AMERICA_MONCTON
+  AMERICA_MONTERREY
+  AMERICA_MONTEVIDEO
+  AMERICA_NEW_YORK
+  AMERICA_NOME
+  AMERICA_NORONHA
+  AMERICA_NORTH_DAKOTA_BEULAH
+  AMERICA_NORTH_DAKOTA_CENTER
+  AMERICA_NORTH_DAKOTA_NEW_SALEM
+  AMERICA_NUUK
+  AMERICA_OJINAGA
+  AMERICA_PANAMA
+  AMERICA_PARAMARIBO
+  AMERICA_PHOENIX
+  AMERICA_PORTAU_PRINCE
+  AMERICA_PORTO_VELHO
+  AMERICA_PUERTO_RICO
+  AMERICA_PUNTA_ARENAS
+  AMERICA_RANKIN_INLET
+  AMERICA_RECIFE
+  AMERICA_REGINA
+  AMERICA_RESOLUTE
+  AMERICA_RIO_BRANCO
+  AMERICA_SANTAREM
+  AMERICA_SANTIAGO
+  AMERICA_SANTO_DOMINGO
+  AMERICA_SAO_PAULO
+  AMERICA_SCORESBYSUND
+  AMERICA_SITKA
+  AMERICA_ST_JOHNS
+  AMERICA_SWIFT_CURRENT
+  AMERICA_TEGUCIGALPA
+  AMERICA_THULE
+  AMERICA_TIJUANA
+  AMERICA_TORONTO
+  AMERICA_VANCOUVER
+  AMERICA_WHITEHORSE
+  AMERICA_WINNIPEG
+  AMERICA_YAKUTAT
+  ANTARCTICA_CASEY
+  ANTARCTICA_DAVIS
+  ANTARCTICA_MACQUARIE
+  ANTARCTICA_MAWSON
+  ANTARCTICA_PALMER
+  ANTARCTICA_ROTHERA
+  ANTARCTICA_TROLL
+  ASIA_ALMATY
+  ASIA_AMMAN
+  ASIA_ANADYR
+  ASIA_AQTAU
+  ASIA_AQTOBE
+  ASIA_ASHGABAT
+  ASIA_ATYRAU
+  ASIA_BAGHDAD
+  ASIA_BAKU
+  ASIA_BANGKOK
+  ASIA_BARNAUL
+  ASIA_BEIRUT
+  ASIA_BISHKEK
+  ASIA_CHITA
+  ASIA_CHOIBALSAN
+  ASIA_COLOMBO
+  ASIA_DAMASCUS
+  ASIA_DHAKA
+  ASIA_DILI
+  ASIA_DUBAI
+  ASIA_DUSHANBE
+  ASIA_FAMAGUSTA
+  ASIA_GAZA
+  ASIA_HEBRON
+  ASIA_HONG_KONG
+  ASIA_HOVD
+  ASIA_HO_CHI_MINH
+  ASIA_IRKUTSK
+  ASIA_JAKARTA
+  ASIA_JAYAPURA
+  ASIA_JERUSALEM
+  ASIA_KABUL
+  ASIA_KAMCHATKA
+  ASIA_KARACHI
+  ASIA_KATHMANDU
+  ASIA_KHANDYGA
+  ASIA_KOLKATA
+  ASIA_KRASNOYARSK
+  ASIA_KUCHING
+  ASIA_MACAU
+  ASIA_MAGADAN
+  ASIA_MAKASSAR
+  ASIA_MANILA
+  ASIA_NICOSIA
+  ASIA_NOVOKUZNETSK
+  ASIA_NOVOSIBIRSK
+  ASIA_OMSK
+  ASIA_ORAL
+  ASIA_PONTIANAK
+  ASIA_PYONGYANG
+  ASIA_QATAR
+  ASIA_QOSTANAY
+  ASIA_QYZYLORDA
+  ASIA_RIYADH
+  ASIA_SAKHALIN
+  ASIA_SAMARKAND
+  ASIA_SEOUL
+  ASIA_SHANGHAI
+  ASIA_SINGAPORE
+  ASIA_SREDNEKOLYMSK
+  ASIA_TAIPEI
+  ASIA_TASHKENT
+  ASIA_TBILISI
+  ASIA_TEHRAN
+  ASIA_THIMPHU
+  ASIA_TOKYO
+  ASIA_TOMSK
+  ASIA_ULAANBAATAR
+  ASIA_URUMQI
+  ASIA_UST_NERA
+  ASIA_VLADIVOSTOK
+  ASIA_YAKUTSK
+  ASIA_YANGON
+  ASIA_YEKATERINBURG
+  ASIA_YEREVAN
+  ATLANTIC_AZORES
+  ATLANTIC_BERMUDA
+  ATLANTIC_CANARY
+  ATLANTIC_CAPE_VERDE
+  ATLANTIC_FAROE
+  ATLANTIC_MADEIRA
+  ATLANTIC_SOUTH_GEORGIA
+  ATLANTIC_STANLEY
+  AUSTRALIA_ADELAIDE
+  AUSTRALIA_BRISBANE
+  AUSTRALIA_BROKEN_HILL
+  AUSTRALIA_DARWIN
+  AUSTRALIA_EUCLA
+  AUSTRALIA_HOBART
+  AUSTRALIA_LINDEMAN
+  AUSTRALIA_LORD_HOWE
+  AUSTRALIA_MELBOURNE
+  AUSTRALIA_PERTH
+  AUSTRALIA_SYDNEY
+  EUROPE_ANDORRA
+  EUROPE_ASTRAKHAN
+  EUROPE_ATHENS
+  EUROPE_BELGRADE
+  EUROPE_BERLIN
+  EUROPE_BRUSSELS
+  EUROPE_BUCHAREST
+  EUROPE_BUDAPEST
+  EUROPE_CHISINAU
+  EUROPE_DUBLIN
+  EUROPE_GIBRALTAR
+  EUROPE_HELSINKI
+  EUROPE_ISTANBUL
+  EUROPE_KALININGRAD
+  EUROPE_KIROV
+  EUROPE_KYIV
+  EUROPE_LISBON
+  EUROPE_LONDON
+  EUROPE_MADRID
+  EUROPE_MALTA
+  EUROPE_MINSK
+  EUROPE_MOSCOW
+  EUROPE_PARIS
+  EUROPE_PRAGUE
+  EUROPE_RIGA
+  EUROPE_ROME
+  EUROPE_SAMARA
+  EUROPE_SARATOV
+  EUROPE_SIMFEROPOL
+  EUROPE_SOFIA
+  EUROPE_TALLINN
+  EUROPE_TIRANE
+  EUROPE_ULYANOVSK
+  EUROPE_VIENNA
+  EUROPE_VILNIUS
+  EUROPE_VOLGOGRAD
+  EUROPE_WARSAW
+  EUROPE_ZURICH
+  INDIAN_CHAGOS
+  INDIAN_MALDIVES
+  INDIAN_MAURITIUS
+  PACIFIC_APIA
+  PACIFIC_AUCKLAND
+  PACIFIC_BOUGAINVILLE
+  PACIFIC_CHATHAM
+  PACIFIC_EASTER
+  PACIFIC_EFATE
+  PACIFIC_FAKAOFO
+  PACIFIC_FIJI
+  PACIFIC_GALAPAGOS
+  PACIFIC_GAMBIER
+  PACIFIC_GUADALCANAL
+  PACIFIC_GUAM
+  PACIFIC_HONOLULU
+  PACIFIC_KANTON
+  PACIFIC_KIRITIMATI
+  PACIFIC_KOSRAE
+  PACIFIC_KWAJALEIN
+  PACIFIC_MARQUESAS
+  PACIFIC_NAURU
+  PACIFIC_NIUE
+  PACIFIC_NORFOLK
+  PACIFIC_NOUMEA
+  PACIFIC_PAGO_PAGO
+  PACIFIC_PALAU
+  PACIFIC_PITCAIRN
+  PACIFIC_PORT_MORESBY
+  PACIFIC_RAROTONGA
+  PACIFIC_TAHITI
+  PACIFIC_TARAWA
+  PACIFIC_TONGATAPU
+}
+
+enum CurrencyEnum {
+  AED
+  AFN
+  ALL
+  AMD
+  ANG
+  AOA
+  ARS
+  AUD
+  AWG
+  AZN
+  BAM
+  BBD
+  BDT
+  BGN
+  BHD
+  BIF
+  BMD
+  BND
+  BOB
+  BOV
+  BRL
+  BSD
+  BTN
+  BWP
+  BYN
+  BZD
+  CAD
+  CDF
+  CHE
+  CHF
+  CHW
+  CLF
+  CLP
+  CNY
+  COP
+  COU
+  CRC
+  CUC
+  CUP
+  CVE
+  CZK
+  DJF
+  DKK
+  DOP
+  DZD
+  EGP
+  ERN
+  ETB
+  EUR
+  FJD
+  FKP
+  GBP
+  GEL
+  GHS
+  GIP
+  GMD
+  GNF
+  GTQ
+  GYD
+  HKD
+  HNL
+  HRK
+  HTG
+  HUF
+  IDR
+  ILS
+  INR
+  IQD
+  IRR
+  ISK
+  JMD
+  JOD
+  JPY
+  KES
+  KGS
+  KHR
+  KMF
+  KPW
+  KRW
+  KWD
+  KYD
+  KZT
+  LAK
+  LBP
+  LKR
+  LRD
+  LSL
+  LYD
+  MAD
+  MDL
+  MGA
+  MKD
+  MMK
+  MNT
+  MOP
+  MRU
+  MUR
+  MVR
+  MWK
+  MXN
+  MXV
+  MYR
+  MZN
+  NAD
+  NGN
+  NIO
+  NOK
+  NPR
+  NZD
+  OMR
+  PAB
+  PEN
+  PGK
+  PHP
+  PKR
+  PLN
+  PYG
+  QAR
+  RON
+  RSD
+  RUB
+  RWF
+  SAR
+  SBD
+  SCR
+  SDG
+  SEK
+  SGD
+  SHP
+  SLE
+  SOS
+  SRD
+  SSP
+  STN
+  SVC
+  SYP
+  SZL
+  THB
+  TJS
+  TMT
+  TND
+  TOP
+  TRY
+  TTD
+  TWD
+  TZS
+  UAH
+  UGX
+  USD
+  USN
+  UYI
+  UYU
+  UZS
+  VED
+  VEF
+  VND
+  VUV
+  WST
+  XAF
+  XCD
+  XDR
+  XOF
+  XPF
+  XSU
+  XUA
+  YER
+  ZAR
+  ZMW
+  ZWL
+}
+
+enum DayEnum {
+  FRIDAY
+  MONDAY
+  SATURDAY
+  SUNDAY
+  THURSDAY
+  TUESDAY
+  WEDNESDAY
+}
+
+enum AddressFieldEnum {
+  ADDRESS_LINE1
+  ADDRESS_LINE2
+  CITY
+  COUNTRY
+  EMAIL
+  FIRST_NAME
+  LANGUAGE
+  LAST_NAME
+  LOCATION
+  PHONE
+  POSTAL_CODE
+  STATE
+}
+
+enum ShipmentModeEnum {
+  RECIPIENT_TO_SENDER
+  SENDER_TO_RECIPIENT
+  THIRD_PARTY_TO_THIRD_PARTY
+}
+
+enum SubscriptionPlanEnum {
+  BASIC
+  CUSTOM
+  FREE
+  PREMIUM
+  PROFESSIONAL
+}
+
+enum CalloutEnum {
+  DANGER
+  INFO
+  SUCCESS
+  WARNING
+}
+
+enum CalloutLevelEnum {
+  OPERATOR
+  PICKUP_POINT
+  PROVIDER
+  TYPE
+}

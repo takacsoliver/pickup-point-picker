@@ -1,0 +1,12 @@
+services:
+  web:
+    build:
+      context: .
+      args:
+        VITE_GRAPHQL_ENDPOINT: ${VITE_GRAPHQL_ENDPOINT}
+        VITE_SESSION_ID: ${VITE_SESSION_ID}
+        VITE_NOMINATIM_ENDPOINT: ${VITE_NOMINATIM_ENDPOINT}
+    image: pickup-point-picker:latest
+    ports:
+      - '8080:80'
+    restart: unless-stopped

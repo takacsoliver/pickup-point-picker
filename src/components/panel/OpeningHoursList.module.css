@@ -1,0 +1,42 @@
+.list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+}
+
+.today {
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  font-weight: 600;
+}
+
+.day {
+  color: var(--color-text-muted);
+}
+
+.today .day {
+  color: var(--color-text);
+}
+
+.hours {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.closed {
+  color: var(--color-text-muted);
+}
+
+.empty {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
